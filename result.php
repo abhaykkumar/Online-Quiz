@@ -1,0 +1,44 @@
+<?php
+session_start();
+INCLUDE"FOO.PHP";
+?><style>
+#divusers
+{
+position:absolute;
+top:200;
+right:400;
+}
+</style>
+<html>
+<head>
+<title>Online Quiz  - Result </title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<link href="quiz.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<?php
+include("header.php");
+?>
+<div id="divusers">
+<?php
+
+include("database.php");
+extract($_SESSION);
+$rs=mysqli_query($conn,"select t.test_name, t.total_que,r.test_date,r.score from mst_test t, mst_result r where
+t.test_id=r.test_id and r.login='$login'",$cn) or die(mysql_error());
+echo "<h1 class=head1> Result </h1>";
+if(mysqli_num_rows($rs)<1)
+{
+echo "<br><br><h1 class=head1> You have not given any quiz</h1>";
+exit;
+}
+echo "<table border=1 align=center><tr class=style2><td width=300>Test Name <td> Total<br> Question <td align=center> Score<td>Date";
+while($row=mysqli_fetch_row($rs))
+{
+echo "<tr class=style8><td>$row[0] <td align=center> $row[1] <td align=center> $row[3]<td align=center> $row[2]";
+}
+echo "</table>";
+?>
+</body>
+</div>
+</html>

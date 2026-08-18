@@ -1,0 +1,33 @@
+
+ul.sf-menu li { 
+  display: block;
+  list-style: none;
+  float: left;
+  position: relative;
+}
+  
+
+/* Theming the menu */
+ul#nav { 
+  float: LEFT;
+}
+
+ul#nav ul { 
+  background: RED;
+  margin-top: 0px;
+  padding-bottom: 15px;
+}
+
+ul#nav li a { 
+  padding:7px 10px 6px 20px;
+  font: 130% 'Yanone Kaffeesatz', arial, sans-serif;
+  text-shadow: 1px 0px #000;
+  text-decoration: none;
+  color: orange;
+  margin-right: 2px;
+}
+
+ul#nav li a:hover,ul#nav li a:focus { 
+  color: #0DBBD5;
+  text-shadow: none;
+}
